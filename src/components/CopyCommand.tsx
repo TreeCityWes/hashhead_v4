@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { flattenCommand } from "@/lib/constants";
 
 export default function CopyCommand({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code.replace(/\\\n\s+/g, " "));
+      await navigator.clipboard.writeText(flattenCommand(code));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {

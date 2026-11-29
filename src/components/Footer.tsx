@@ -12,7 +12,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-cyan/15 py-10 px-6">
+    <footer className="relative z-10 border-t border-cyan/15 py-10 px-6">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Link href="/" className="text-cyan font-semibold text-sm font-[var(--font-display)]">

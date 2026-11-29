@@ -41,9 +41,12 @@ export const INSTALL_STEPS = [
   },
   {
     label: "Mine",
-    code: "./build/bin/xenblocksMiner --execute --minerAddr 0xYourAddress --totalDevFee 0",
+    code: "./build/bin/xenblocksMiner --execute --minerAddr 0xYourAddress --totalDevFee 0 \\\n  --dashboard-bind 127.0.0.1 --donotupload",
+    note: "--dashboard-bind 127.0.0.1 keeps the web console on this machine. --donotupload turns off the stats upload inherited from the upstream Woody miner: rig stats, machine ID, and your wallet address, posted to woodyminer.com about every 60 seconds.",
   },
 ];
+
+export const flattenCommand = (code: string) => code.replace(/\s*\\\n\s+/g, " ");
 
 export const OPERATOR_FLAGS = [
   {
@@ -55,8 +58,12 @@ export const OPERATOR_FLAGS = [
     body: "Optional CPU sidecar. Uses the same journal path as GPU finds. Off by default.",
   },
   {
-    flag: "--dashboard-bind 0.0.0.0",
-    body: "Expose the local console on your LAN. Default is 127.0.0.1:42069. Put a firewall in front if you bind a wildcard.",
+    flag: "--dashboard-bind 127.0.0.1",
+    body: "Keeps the web console on this machine. Left unset, it listens on every interface (0.0.0.0:42069) with no login. To watch from another machine on your LAN, pass --dashboard-bind 0.0.0.0 and firewall the port.",
+  },
+  {
+    flag: "--donotupload",
+    body: "Turns off the stats upload TreeMiner inherits from the upstream Woody miner. Without it, rig stats, machine ID, and your wallet address post to woodyminer.com about every 60 seconds. --totalDevFee 0 does not change this.",
   },
 ];
 
@@ -71,7 +78,7 @@ export const MINING_FAQ = [
   },
   {
     q: "Where is the dashboard?",
-    a: "http://127.0.0.1:42069 — a self-contained web console plus a terminal HUD. Both stay live while the mining server is down so you can still see hashrate, GPU telemetry, and secured XNM/XUNI queues.",
+    a: "With the documented mine command, http://127.0.0.1:42069 — a self-contained web console plus a terminal HUD. Both stay live while the mining server is down so you can still see hashrate, GPU telemetry, and secured XNM/XUNI queues. Without --dashboard-bind 127.0.0.1 the console listens on every interface with no login; to view it from another machine on your LAN, pass --dashboard-bind 0.0.0.0 and firewall port 42069.",
   },
 ];
 

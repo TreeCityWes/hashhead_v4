@@ -19,7 +19,9 @@ export default function InstallSteps() {
         >
           vcpkg
         </a>
-        . Local console binds to {TREEMINER.dashboardUrl} by default.
+        . The Mine command below serves the local console at{" "}
+        {TREEMINER.dashboardUrl}; without --dashboard-bind it listens on every
+        interface with no login.
       </p>
       <ol className="space-y-4">
         {INSTALL_STEPS.map((step, i) => (
@@ -31,6 +33,11 @@ export default function InstallSteps() {
               {String(i + 1).padStart(2, "0")} :: {step.label}
             </p>
             <CopyCommand code={step.code} />
+            {step.note && (
+              <p className="text-xs text-dim leading-relaxed mt-3">
+                {step.note}
+              </p>
+            )}
           </li>
         ))}
       </ol>

@@ -5,11 +5,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import InstallSteps from "@/components/InstallSteps";
 import {
+  INSTALL_STEPS,
   MINING_FAQ,
   OPERATOR_FLAGS,
   SITE,
   TREEMINER,
   TREEMINER_FEATURES,
+  flattenCommand,
 } from "@/lib/constants";
 
 const minerUrl = `${SITE.url}/miner`;
@@ -77,28 +79,11 @@ const jsonLd = {
         { "@type": "HowToTool", name: "CMake" },
         { "@type": "HowToTool", name: "vcpkg" },
       ],
-      step: [
-        {
-          "@type": "HowToStep",
-          name: "Clone",
-          text: "git clone https://github.com/TreeCityWes/tree_miner.git && cd tree_miner",
-        },
-        {
-          "@type": "HowToStep",
-          name: "Configure",
-          text: "cmake -S treeminer -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=$HOME/vcpkg/scripts/buildsystems/vcpkg.cmake",
-        },
-        {
-          "@type": "HowToStep",
-          name: "Build",
-          text: "cmake --build build -j && ctest --test-dir build",
-        },
-        {
-          "@type": "HowToStep",
-          name: "Mine",
-          text: "./build/bin/xenblocksMiner --execute --minerAddr 0xYourAddress --totalDevFee 0",
-        },
-      ],
+      step: INSTALL_STEPS.map((step) => ({
+        "@type": "HowToStep",
+        name: step.label,
+        text: flattenCommand(step.code),
+      })),
     },
     {
       "@type": "FAQPage",
