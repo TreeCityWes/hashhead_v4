@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { SOCIAL_LINKS, TREEMINER } from "@/lib/constants";
+import { RIG } from "@/lib/rig";
 import TreeMinerDashboard from "./TreeMinerDashboard";
 import TreeMinerTerminal from "./TreeMinerTerminal";
 import Link from "next/link";
 
 const phrases = [
   "JOURNAL-FIRST XENBLOCKS MINER...",
-  "XNM + XUNI FINDS NEVER DROP_",
+  "FINDS SAVED TO DISK FIRST_",
   "CUDA STREAMS // LOCAL OPS :42069",
   "MINE X1. SCREEN XDEX. HASHHEAD.",
 ];
@@ -81,11 +82,11 @@ export default function Hero() {
             <span className="hidden sm:inline">XenBlocks GPU miner for X1</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight mb-4 font-[var(--font-display)]">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight mb-4 font-display">
             <span className="glitch-text">TreeMiner</span>
           </h1>
 
-          <h2 className="text-lg sm:text-xl md:text-2xl text-foreground/90 font-[var(--font-display)] mb-4">
+          <h2 className="text-lg sm:text-xl md:text-2xl text-foreground/90 font-display mb-4">
             Outage-proof mining for XenBlocks on the X1 blockchain
           </h2>
 
@@ -155,6 +156,9 @@ export default function Hero() {
         </div>
 
         {view === "web" ? <TreeMinerDashboard /> : <TreeMinerTerminal />}
+        <p className="mt-4 text-center text-xs text-dim">
+          Snapshot from our own two-card rig, {RIG.takenOn}.
+        </p>
       </motion.div>
     </section>
   );

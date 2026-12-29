@@ -19,7 +19,7 @@ export default function XenSearch() {
 
   return (
     <section className="relative py-24 px-6">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <SectionHeader
           number="06"
           title="XENBLOCKS_EXPLORER"

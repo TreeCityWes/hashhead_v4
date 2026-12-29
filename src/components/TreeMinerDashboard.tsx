@@ -1,13 +1,21 @@
-"use client";
+import { RIG } from "@/lib/rig";
+
+const low = Math.min(...RIG.sample);
+const high = Math.max(...RIG.sample);
+const spark = RIG.sample
+  .map((rate, i) => {
+    const x = (i / (RIG.sample.length - 1)) * 324;
+    const y = 34 - ((rate - low) / (high - low)) * 28;
+    return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+  })
+  .join(" ");
 
 export default function TreeMinerDashboard() {
-  const spark = "M0 28 C18 26, 36 22, 54 24 C72 26, 90 18, 108 16 C126 14, 144 20, 162 18 C180 16, 198 12, 216 14 C234 16, 252 10, 270 12 C288 14, 306 8, 324 10";
-
   return (
-    <div className="miner-frame text-left" aria-hidden="false">
+    <div className="miner-frame text-left">
       <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-green/20">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="w-7 h-7 rounded-md bg-green text-[#041019] font-bold grid place-items-center font-[var(--font-display)]">
+          <span className="w-7 h-7 rounded-md bg-green text-[#041019] font-bold grid place-items-center font-display">
             T
           </span>
           <div className="min-w-0">
@@ -35,49 +43,54 @@ export default function TreeMinerDashboard() {
           <p className="text-[10px] text-dim tracking-[0.16em] uppercase mb-2">
             [01] :: ACTIVE_RIG
           </p>
-          <h3 className="text-3xl sm:text-4xl font-semibold glitch-text font-[var(--font-display)] mb-2">
+          <h3 className="text-3xl sm:text-4xl font-semibold glitch-text font-display mb-2">
             TREEMINER
           </h3>
           <p className="text-[10px] text-dim font-mono break-all">
-            0xe4bB…BC9bC · session live · http://192.168.1.50:42069
+            0xYourAddress · http://127.0.0.1:42069
           </p>
         </div>
         <div className="lg:text-right">
           <p className="text-[10px] text-dim tracking-[0.16em] uppercase mb-1">
             Combined throughput
           </p>
-          <p className="text-4xl sm:text-5xl font-semibold text-green font-[var(--font-display)] leading-none">
-            177.00
+          <p className="text-4xl sm:text-5xl font-semibold text-green font-display leading-none">
+            {RIG.hashrate}
             <span className="text-lg text-dim ml-2">kH/s</span>
           </p>
           <p className="text-[10px] text-dim font-mono mt-2">
-            GPU 177.00 kH/s // CPU 0.00 kH/s
+            GPU {RIG.hashrate} kH/s // CPU 0.00 kH/s
           </p>
         </div>
       </div>
 
       <div className="px-4 md:px-5 pb-4">
         <div className="flex items-center justify-between text-[10px] text-dim font-mono mb-1">
-          <span>THROUGHPUT // LAST 10 MIN // FIND</span>
-          <span>173.46 — 180.54 kH/s</span>
+          <span>THROUGHPUT // 1 MIN</span>
+          <span>{low.toFixed(2)} — {high.toFixed(2)} kH/s</span>
         </div>
-        <svg viewBox="0 0 324 40" className="w-full h-10 overflow-visible" aria-hidden="true">
-          <path d={spark} fill="none" stroke="rgba(111,244,196,0.9)" strokeWidth="1.6" />
+        <svg
+          viewBox="0 0 324 40"
+          preserveAspectRatio="none"
+          className="w-full h-10 overflow-visible"
+          aria-hidden="true"
+        >
+          <path d={spark} fill="none" stroke="rgba(111,244,196,0.9)" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-cyan/10 border-y border-cyan/10">
         {[
-          ["DIFFICULTY", "1,100", "network target"],
-          ["XNM FINDS", "5,911", "this session"],
-          ["XUNI FINDS", "9,728", "this session"],
-          ["Q_XNM", "0", "secured locally"],
-          ["Q_XUNI", "355", "secured locally"],
-          ["UPTIME", "5d 6h", "current process"],
+          ["DIFFICULTY", RIG.difficulty, "network target"],
+          ["XNM FINDS", RIG.xnm, "this session"],
+          ["XUNI FINDS", RIG.xuni, "this session"],
+          ["Q_XNM", RIG.queuedXnm, "secured locally"],
+          ["Q_XUNI", RIG.queuedXuni, "secured locally"],
+          ["UPTIME", RIG.uptime, "current process"],
         ].map(([label, value, hint]) => (
           <div key={label} className="bg-[rgba(8,16,24,0.9)] px-3 py-3">
             <p className="text-[9px] tracking-[0.14em] text-dim uppercase">{label}</p>
-            <p className="text-lg text-green font-semibold font-[var(--font-display)]">{value}</p>
+            <p className="text-lg text-green font-semibold font-display">{value}</p>
             <p className="text-[9px] text-dim/80">{hint}</p>
           </div>
         ))}
@@ -99,20 +112,20 @@ export default function TreeMinerDashboard() {
               </tr>
             </thead>
             <tbody className="text-foreground">
-              <tr className="border-b border-cyan/10">
-                <td className="py-2.5 pr-3">#0 NVIDIA GeForce RTX 3060</td>
-                <td className="pr-3 text-green">1</td>
-                <td className="pr-3">98.1%</td>
-                <td className="pr-3 text-green">88.54 kH/s</td>
-                <td>live</td>
-              </tr>
-              <tr>
-                <td className="py-2.5 pr-3">#1 NVIDIA GeForce RTX 3060</td>
-                <td className="pr-3 text-green">1</td>
-                <td className="pr-3">98.1%</td>
-                <td className="pr-3 text-green">88.47 kH/s</td>
-                <td>live</td>
-              </tr>
+              {RIG.gpus.flatMap((gpu) =>
+                gpu.streams.map((rate, stream) => (
+                  <tr
+                    key={`${gpu.id}-${stream}`}
+                    className="border-b border-cyan/10 last:border-b-0"
+                  >
+                    <td className="py-2.5 pr-3">{gpu.name}</td>
+                    <td className="pr-3 text-green">{stream}</td>
+                    <td className="pr-3">{RIG.streamMemory}</td>
+                    <td className="pr-3 text-green">{rate} kH/s</td>
+                    <td>live</td>
+                  </tr>
+                )),
+              )}
             </tbody>
           </table>
         </div>
@@ -121,9 +134,9 @@ export default function TreeMinerDashboard() {
           {[
             ["Network", "ONLINE"],
             ["Last submission", "ACCEPTED"],
-            ["Secured queue", "355 finds"],
+            ["Secured queue", "0 finds"],
             ["CPU sidecar", "0 workers"],
-            ["CUDA streams", "2"],
+            ["CUDA streams", "4"],
           ].map(([k, v]) => (
             <div key={k} className="flex items-center justify-between gap-3">
               <span className="text-dim">{k}</span>

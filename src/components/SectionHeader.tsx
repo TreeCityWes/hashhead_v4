@@ -17,10 +17,13 @@ export default function SectionHeader({ number, title, subtitle }: SectionHeader
 
   return (
     <div ref={ref} className="mb-12">
-      <h2 className="text-2xl md:text-4xl font-semibold tracking-tight font-[var(--font-display)]">
+      <h2 className="text-2xl md:text-4xl font-semibold tracking-tight font-display">
         <span className="text-dim text-xl md:text-2xl">[{number}]</span>{" "}
         <span className="text-dim">{":: "}</span>
-        <span className="glitch-text">{decrypted}</span>
+        <span className="sr-only">{title}</span>
+        <span className="glitch-text" aria-hidden="true">
+          {decrypted}
+        </span>
       </h2>
       {subtitle && (
         <p className="text-dim text-sm mt-2">{subtitle}</p>

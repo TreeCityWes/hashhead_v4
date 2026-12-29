@@ -1,51 +1,34 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { DECRYPT_CHARS } from "@/lib/constants";
 
-export function useDecryptReveal(
-  target: string,
-  active: boolean,
-  cyclesPerChar = 4,
-  intervalMs = 30
-): string {
+const FRAMES = 15;
+const FRAME_MS = 30;
+
+/** Scrambles, then resolves left to right in under half a second, whatever the length. */
+export function useDecryptReveal(target: string, active: boolean): string {
   const [display, setDisplay] = useState(target);
-  const resolvedCount = useRef(0);
-  const cycleCount = useRef(0);
 
   useEffect(() => {
-    if (!active) {
-      resolvedCount.current = target.length;
-      cycleCount.current = 0;
-      return;
-    }
+    if (!active || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    resolvedCount.current = 0;
-    cycleCount.current = 0;
-
+    let frame = 0;
     const id = setInterval(() => {
-      cycleCount.current++;
-
-      if (cycleCount.current % cyclesPerChar === 0 && resolvedCount.current < target.length) {
-        resolvedCount.current++;
-      }
-
-      if (resolvedCount.current >= target.length) {
-        setDisplay(target);
-        clearInterval(id);
-        return;
-      }
-
-      const resolved = target.slice(0, resolvedCount.current);
-      const scrambled = Array.from({ length: target.length - resolvedCount.current }, () =>
-        DECRYPT_CHARS[Math.floor(Math.random() * DECRYPT_CHARS.length)]
-      ).join("");
-
-      setDisplay(resolved + scrambled);
-    }, intervalMs);
+      frame++;
+      const resolved = Math.floor((frame / FRAMES) * target.length);
+      if (frame >= FRAMES) clearInterval(id);
+      setDisplay(
+        target.slice(0, resolved) +
+          Array.from(
+            { length: target.length - resolved },
+            () => DECRYPT_CHARS[Math.floor(Math.random() * DECRYPT_CHARS.length)],
+          ).join(""),
+      );
+    }, FRAME_MS);
 
     return () => clearInterval(id);
-  }, [target, active, cyclesPerChar, intervalMs]);
+  }, [target, active]);
 
   return active ? display : target;
 }

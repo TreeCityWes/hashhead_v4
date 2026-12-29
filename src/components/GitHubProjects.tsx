@@ -130,7 +130,7 @@ export default function GitHubProjects() {
                   )}
                 </div>
 
-                <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-cyan font-[var(--font-display)]">
+                <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-cyan font-display">
                   {repo.name}
                 </h3>
 
