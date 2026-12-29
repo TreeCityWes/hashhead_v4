@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className="relative z-10 border-t border-cyan/15 py-10 px-6">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/" className="text-cyan font-semibold text-sm font-[var(--font-display)]">
+          <Link href="/" className="text-cyan font-semibold text-sm font-display">
             HASHHEAD
           </Link>
           <span className="text-dim text-[10px] uppercase tracking-wider">

@@ -3,9 +3,9 @@ import Link from "next/link";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import InstallSteps from "@/components/InstallSteps";
+import InstallBuilder from "@/components/InstallBuilder";
+import NetworkStatus from "@/components/NetworkStatus";
 import {
-  INSTALL_STEPS,
   MINING_FAQ,
   OPERATOR_FLAGS,
   SITE,
@@ -13,6 +13,7 @@ import {
   TREEMINER_FEATURES,
   flattenCommand,
 } from "@/lib/constants";
+import { BUILD_TOOLS, DEFAULT_INSTALL, installSteps } from "@/lib/install";
 
 const minerUrl = `${SITE.url}/miner`;
 
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TreeMiner — XenBlocks GPU miner",
     description:
-      "Outage-proof CUDA miner for XenBlocks on X1. XNM + XUNI finds never drop.",
+      "Outage-proof CUDA miner for XenBlocks on X1. XNM + XUNI finds are saved to disk first.",
   },
 };
 
@@ -75,11 +76,11 @@ const jsonLd = {
         "Clone, configure, build, and start TreeMiner to mine XenBlocks (XNM and XUNI) on the X1 Network.",
       totalTime: "PT20M",
       tool: [
-        { "@type": "HowToTool", name: "CUDA 12.x" },
+        { "@type": "HowToTool", name: "CUDA 12 or 13" },
         { "@type": "HowToTool", name: "CMake" },
         { "@type": "HowToTool", name: "vcpkg" },
       ],
-      step: INSTALL_STEPS.map((step) => ({
+      step: [BUILD_TOOLS, ...installSteps(DEFAULT_INSTALL)].map((step) => ({
         "@type": "HowToStep",
         name: step.label,
         text: flattenCommand(step.code),
@@ -113,10 +114,10 @@ export default function MinerPage() {
               <span className="status-online" />
               XenBlocks GPU miner
             </div>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight mb-4 font-[var(--font-display)]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight mb-4 font-display">
               <span className="glitch-text">TreeMiner</span>
             </h1>
-            <p className="text-lg sm:text-xl text-foreground/90 font-[var(--font-display)] mb-4">
+            <p className="text-lg sm:text-xl text-foreground/90 font-display mb-4">
               Outage-proof CUDA mining for XenBlocks on X1
             </p>
             <p className="text-dim text-sm md:text-base max-w-3xl mx-auto mb-8 leading-relaxed">
@@ -145,9 +146,12 @@ export default function MinerPage() {
         </section>
 
         <section className="relative px-6 pb-20">
+          <div className="max-w-7xl mx-auto mb-5 panel p-6 md:p-8">
+            <NetworkStatus />
+          </div>
           <div className="max-w-7xl mx-auto grid lg:grid-cols-3 gap-5">
             <article className="panel edge-glow p-6 md:p-8 lg:col-span-2">
-              <h2 className="text-2xl font-semibold font-[var(--font-display)] mb-4">
+              <h2 className="text-2xl font-semibold font-display mb-4">
                 Why journal-first
               </h2>
               <p className="text-dim text-sm leading-relaxed mb-4">
@@ -160,7 +164,7 @@ export default function MinerPage() {
               </p>
             </article>
             <article className="panel edge-glow p-6 md:p-8">
-              <h2 className="text-xl font-semibold font-[var(--font-display)] mb-4">
+              <h2 className="text-xl font-semibold font-display mb-4">
                 What you mine
               </h2>
               <ul className="space-y-3 text-sm text-dim">
@@ -190,26 +194,26 @@ export default function MinerPage() {
         </section>
 
         <section id="install" className="relative px-6 pb-20 scroll-mt-24">
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-[1.05fr_0.95fr] gap-6">
-            <div className="panel edge-glow p-6 md:p-8">
-              <h2 className="text-2xl font-semibold font-[var(--font-display)] mb-6">
+          <div className="max-w-7xl mx-auto grid gap-5">
+            <div className="panel p-6 md:p-8">
+              <h2 className="text-2xl font-semibold font-display mb-6">
                 Install TreeMiner
               </h2>
-              <InstallSteps />
+              <InstallBuilder />
             </div>
-            <div className="panel edge-glow p-6 md:p-8">
-              <h2 className="text-2xl font-semibold font-[var(--font-display)] mb-4">
+            <div className="panel p-6 md:p-8">
+              <h2 className="text-2xl font-semibold font-display mb-4">
                 Operator notes
               </h2>
-              <p className="text-sm text-dim leading-relaxed mb-5">
+              <p className="text-sm text-dim leading-relaxed mb-6 max-w-4xl">
                 Headless, HiveOS, and container restarts should stay
                 non-interactive. Pass the address on the command line. The
                 console is read-only by default and does not share fate with the
                 submitter thread.
               </p>
-              <ul className="space-y-4">
+              <ul className="grid md:grid-cols-2 gap-x-12 gap-y-5">
                 {OPERATOR_FLAGS.map((item) => (
-                  <li key={item.flag} className="border-t border-cyan/10 pt-4 first:border-t-0 first:pt-0">
+                  <li key={item.flag} className="border-t border-cyan/10 pt-4">
                     <p className="text-[11px] text-cyan font-mono mb-1">{item.flag}</p>
                     <p className="text-sm text-dim leading-relaxed">{item.body}</p>
                   </li>
@@ -221,14 +225,14 @@ export default function MinerPage() {
 
         <section className="relative px-6 pb-20">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-semibold font-[var(--font-display)] mb-8">
+            <h2 className="text-2xl md:text-3xl font-semibold font-display mb-8">
               Built for XenBlocks outages
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {TREEMINER_FEATURES.map((feature) => (
                 <article key={feature.title} className="panel edge-glow p-6">
                   <span className="badge mb-3">[{feature.tag}]</span>
-                  <h3 className="text-lg font-semibold font-[var(--font-display)] mb-2">
+                  <h3 className="text-lg font-semibold font-display mb-2">
                     {feature.title}
                   </h3>
                   <p className="text-dim text-sm leading-relaxed">{feature.body}</p>
@@ -239,14 +243,14 @@ export default function MinerPage() {
         </section>
 
         <section className="relative px-6 pb-24">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-semibold font-[var(--font-display)] mb-8">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-semibold font-display mb-8">
               XenBlocks mining FAQ
             </h2>
             <div className="space-y-4">
               {MINING_FAQ.map((item) => (
                 <article key={item.q} className="panel p-6">
-                  <h3 className="text-base font-semibold font-[var(--font-display)] mb-2">
+                  <h3 className="text-base font-semibold font-display mb-2">
                     {item.q}
                   </h3>
                   <p className="text-dim text-sm leading-relaxed">{item.a}</p>

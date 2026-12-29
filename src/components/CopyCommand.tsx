@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { flattenCommand } from "@/lib/constants";
 
-export default function CopyCommand({ code }: { code: string }) {
+export default function CopyCommand({ code, label }: { code: string; label: string }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -17,14 +17,19 @@ export default function CopyCommand({ code }: { code: string }) {
   };
 
   return (
-    <div className="relative group">
-      <pre className="text-[11px] sm:text-xs leading-relaxed text-green/90 whitespace-pre-wrap break-all pr-16">
+    <div className="flex items-start gap-4">
+      <pre
+        tabIndex={0}
+        aria-label={label}
+        className="min-w-0 flex-1 overflow-x-auto pb-2 text-[11px] sm:text-xs leading-relaxed text-green/90 [font-variant-ligatures:none]"
+      >
         {code}
       </pre>
       <button
         type="button"
         onClick={copy}
-        className="absolute top-0 right-0 text-[10px] uppercase tracking-wider text-cyan/70 hover:text-cyan"
+        aria-label={`Copy command: ${label}`}
+        className="shrink-0 text-[10px] uppercase tracking-wider text-cyan/70 hover:text-cyan"
       >
         {copied ? "copied" : "copy"}
       </button>

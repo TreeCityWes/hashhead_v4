@@ -31,7 +31,7 @@ body {
     radial-gradient(circle at 70% 88%, rgba(60, 107, 168, 0.2), transparent 40%),
     #090f16;
   color: var(--color-foreground);
-  font-family: var(--font-mono), "JetBrains Mono", "Fira Code", monospace;
+  font-family: var(--font-jetbrains-mono), "Fira Code", monospace;
   overflow-x: hidden;
 }
 
@@ -81,8 +81,9 @@ body::after {
 
 .panel {
   background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 28%, rgba(12, 22, 34, 0.28) 100%),
-    linear-gradient(180deg, rgba(82, 213, 255, 0.08), rgba(111, 244, 196, 0.04));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+    linear-gradient(180deg, rgba(82, 213, 255, 0.07), rgba(111, 244, 196, 0.035)),
+    rgba(12, 22, 34, 0.34);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 22px;
   position: relative;
@@ -92,7 +93,7 @@ body::after {
   backdrop-filter: blur(28px) saturate(165%);
   box-shadow:
     0 18px 40px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
     inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 }
 
@@ -103,9 +104,7 @@ body::after {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent) top / 100% 1px no-repeat,
-    radial-gradient(120% 80% at 12% -10%, rgba(255, 255, 255, 0.22), transparent 46%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent) top / 100% 1px no-repeat;
 }
 
 .edge-glow {
@@ -123,7 +122,7 @@ body::after {
 
 .glitch-text {
   color: var(--color-foreground);
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   letter-spacing: -0.02em;
   display: inline-block;
   background: linear-gradient(130deg, #f7fbff 20%, #7ce9ff 65%, #6ff4c4 100%);
@@ -156,7 +155,7 @@ body::after {
 .prompt::before {
   content: "> ";
   color: var(--color-mint);
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-jetbrains-mono), monospace;
 }
 
 .section-divider {
@@ -283,7 +282,8 @@ body::after {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-.segmented button {
+.segmented button,
+.segmented label {
   flex: 1 1 auto;
   height: 2.1rem;
   padding: 0 0.9rem;
@@ -295,8 +295,13 @@ body::after {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
+.segmented label:has(:checked),
 .segmented button[aria-pressed="true"],
 .segmented button.is-active {
   color: #041019;
@@ -397,6 +402,31 @@ input {
   pointer-events: none;
 }
 
+.field {
+  width: 100%;
+  height: 2.55rem;
+  padding: 0 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(4, 10, 16, 0.55);
+  color: var(--color-foreground);
+  font-size: 0.8rem;
+}
+
+.field::placeholder {
+  color: var(--color-dim);
+}
+
+.field[aria-invalid="true"] {
+  border-color: var(--color-amber);
+}
+
+:where(a, button, input, pre):focus-visible,
+.segmented label:has(:focus-visible) {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
 .text-amber {
   color: var(--color-amber);
 }
@@ -418,7 +448,8 @@ input {
     width: 100%;
   }
 
-  .segmented button {
+  .segmented button,
+  .segmented label {
     padding: 0 0.7rem;
     font-size: 0.62rem;
     letter-spacing: 0.06em;

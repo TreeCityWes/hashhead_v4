@@ -2,9 +2,13 @@
 
 import { motion } from "framer-motion";
 import { TREEMINER, TREEMINER_FEATURES } from "@/lib/constants";
+import { DEFAULT_INSTALL, installSteps } from "@/lib/install";
 import InstallSteps from "./InstallSteps";
+import NetworkStatus from "./NetworkStatus";
 import SectionHeader from "./SectionHeader";
 import Link from "next/link";
+
+const steps = installSteps(DEFAULT_INSTALL);
 
 export default function TreeMiner() {
   return (
@@ -16,15 +20,15 @@ export default function TreeMiner() {
           subtitle="Open-source XenBlocks miner — journal first, submit second."
         />
 
-        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-6 mb-8">
+        <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-6 mb-8">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-50px" }}
-            className="panel edge-glow p-6 md:p-8"
+            className="panel edge-glow p-6 md:p-8 flex flex-col items-start"
           >
             <p className="badge mb-4 max-w-full">tree_miner</p>
-            <h3 className="text-2xl md:text-3xl font-semibold font-[var(--font-display)] mb-4">
+            <h3 className="text-2xl md:text-3xl font-semibold font-display mb-4">
               GPU mining that survives XenBlocks outages
             </h3>
             <p className="text-dim text-sm leading-relaxed mb-4">{TREEMINER.problem}</p>
@@ -49,6 +53,9 @@ export default function TreeMiner() {
                 GitHub
               </a>
             </div>
+            <div className="w-full mt-auto pt-10">
+              <NetworkStatus />
+            </div>
           </motion.div>
 
           <motion.div
@@ -57,7 +64,17 @@ export default function TreeMiner() {
             viewport={{ once: true, margin: "-50px" }}
             className="panel edge-glow p-6 md:p-8"
           >
-            <InstallSteps />
+            <p className="text-[11px] uppercase tracking-[0.16em] text-dim mb-4">
+              Linux / WSL2 build
+            </p>
+            <p className="text-xs text-dim leading-relaxed mb-5">
+              Needs CUDA 12 or 13, CMake, Ninja and vcpkg. The{" "}
+              <Link href="/miner#install" className="text-cyan hover:text-foreground">
+                install builder
+              </Link>{" "}
+              covers those, AMD cards, and your own address.
+            </p>
+            <InstallSteps steps={steps} />
           </motion.div>
         </div>
 
@@ -72,7 +89,7 @@ export default function TreeMiner() {
               className="panel edge-glow p-6"
             >
               <span className="badge mb-3">[{feature.tag}]</span>
-              <h3 className="text-lg font-semibold font-[var(--font-display)] mb-2">
+              <h3 className="text-lg font-semibold font-display mb-2">
                 {feature.title}
               </h3>
               <p className="text-dim text-sm leading-relaxed">{feature.body}</p>

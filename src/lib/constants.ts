@@ -26,32 +26,15 @@ export const TREEMINER = {
     "The XenBlocks central server goes down several times a day. Typical miners keep found blocks in RAM and drop them after a few failed retries — every outage permanently loses real finds.",
 };
 
-export const INSTALL_STEPS = [
-  {
-    label: "Clone",
-    code: "git clone https://github.com/TreeCityWes/tree_miner.git && cd tree_miner",
-  },
-  {
-    label: "Configure",
-    code: "cmake -S treeminer -B build -G Ninja \\\n  -DCMAKE_TOOLCHAIN_FILE=$HOME/vcpkg/scripts/buildsystems/vcpkg.cmake",
-  },
-  {
-    label: "Build",
-    code: "cmake --build build -j && ctest --test-dir build",
-  },
-  {
-    label: "Mine",
-    code: "./build/bin/xenblocksMiner --execute --minerAddr 0xYourAddress --totalDevFee 0 \\\n  --dashboard-bind 127.0.0.1 --donotupload",
-    note: "--dashboard-bind 127.0.0.1 keeps the web console on this machine. --donotupload turns off the stats upload inherited from the upstream Woody miner: rig stats, machine ID, and your wallet address, posted to woodyminer.com about every 60 seconds.",
-  },
-];
-
+/** Joins backslash-continued lines so a pasted command runs in any shell. */
 export const flattenCommand = (code: string) => code.replace(/\s*\\\n\s+/g, " ");
+
+export const isEvmAddress = (value: string) => /^0x[0-9a-fA-F]{40}$/.test(value);
 
 export const OPERATOR_FLAGS = [
   {
     flag: "--cudaStreams 1|2",
-    body: "Independent GPU pipelines with a fixed VRAM budget. Two streams is the measured default on modern NVIDIA cards.",
+    body: "Independent GPU pipelines with a fixed VRAM budget. The default is 1. Two was faster on our RTX 3060 cards.",
   },
   {
     flag: "--cpuWorkers N",
@@ -123,36 +106,13 @@ export const X1_NINJA = {
     "x1.ninja is the live token screener, wallet tracker, and XDEX analytics desk for X1. Watch liquidity, volume, holders, and safety across 1,200+ pairs, then jump into any wallet or LP.",
 };
 
-export const X1_PROJECTS = [
-  {
-    name: "x1.ninja",
-    url: "https://x1.ninja",
-    description:
-      "Premier DEX screener for the X1 blockchain — live XDEX pairs, liquidity, volume, holders, and safety scores.",
-    tag: "SCREENER",
-  },
-  {
-    name: "Wallet Tracker",
-    url: "https://x1.ninja/wallet",
-    description:
-      "Inspect any X1 wallet's holdings, trade history, and activity across every XDEX pool.",
-    tag: "WALLETS",
-  },
-  {
-    name: "X1 Tools",
-    url: "https://tools.x1.ninja",
-    description:
-      "Token launching, NFT minting, snapshots, and portfolio view — CoinTool for X1.",
-    tag: "TOOLS",
-  },
-  {
-    name: "Forest",
-    url: "https://forest.x1.ninja",
-    description:
-      "$FOREST token — the open claw agent overseeing the X1 Ninja ecosystem.",
-    tag: "AGENT",
-  },
-];
+export const WALLET_TRACKER = {
+  name: "Wallet Tracker",
+  url: "https://x1.ninja/wallet",
+  description:
+    "Inspect any X1 wallet's holdings, trade history, and activity across every XDEX pool.",
+  tag: "WALLETS",
+};
 
 export const CURATED_LINKS = {
   mining: {
@@ -167,6 +127,11 @@ export const CURATED_LINKS = {
         name: "TreeMiner GitHub",
         url: "https://github.com/TreeCityWes/tree_miner",
         description: "Outage-proof XenBlocks GPU miner",
+      },
+      {
+        name: "CUDA tuning guide",
+        url: "https://github.com/TreeCityWes/tree_miner/blob/main/treeminer/docs/CUDA_TUNING.md",
+        description: "Measured settings for faster hashing",
       },
       {
         name: "XenBlocks",
@@ -190,8 +155,6 @@ export const CURATED_LINKS = {
     links: [
       { name: "x1.ninja", url: "https://x1.ninja", description: "Premier X1 DEX screener" },
       { name: "Wallet Tracker", url: "https://x1.ninja/wallet", description: "XDEX holdings and trades" },
-      { name: "X1 Tools", url: "https://tools.x1.ninja", description: "Token launch, NFT mint, portfolio" },
-      { name: "Forest", url: "https://forest.x1.ninja", description: "$FOREST agent & staking" },
     ],
   },
   community: {
